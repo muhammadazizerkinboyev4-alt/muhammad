@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartZone — Aqlni Charxlovchi Interaktiv O'yinlar Platformasi</title>
+    <!-- Google Fonts: Poppins & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigatsiya menyusi -->
+    <nav class="navbar navbar-expand-lg sticky-top glass-nav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+                <div class="brand-icon">
+                    <i class="bi bi-cpu-fill"></i>
+                </div>
+                <span class="brand-text">Smart<span class="text-gradient">Zone</span></span>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home"><i class="bi bi-house-door me-1"></i> Bosh sahifa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#age-categories"><i class="bi bi-controller me-1"></i> O'yinlar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#daily-challenge"><i class="bi bi-lightning-charge me-1"></i> Kunlik Challenge</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#leaderboard"><i class="bi bi-trophy me-1"></i> Reyting</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+                    <!-- Ovozni boshqarish tugmasi -->
+                    <button id="soundToggleBtn" class="btn btn-sound" title="Ovozni yoqish/o'chirish">
+                        <i class="bi bi-volume-up-fill" id="soundIcon"></i>
+                    </button>
+
+                    <!-- Profil va Level qisqacha ma'lumoti -->
+                    <a href="#user-stats" class="profile-pill text-decoration-none">
+                        <div class="avatar-circle">🧠</div>
+                        <div class="d-flex flex-column lh-1">
+                            <span class="fw-bold text-dark small" id="navLevel">Level 1</span>
+                            <span class="text-muted" style="font-size: 0.72rem;" id="navXp">0 XP</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Welcome Section -->
+    <header id="home" class="hero-section">
+        <div class="floating-shapes">
+            <span class="shape shape-1">🧩</span>
+            <span class="shape shape-2">⚡</span>
+            <span class="shape shape-3">🎯</span>
+            <span class="shape shape-4">🚀</span>
+        </div>
+        <div class="container position-relative z-2">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-6 text-center text-lg-start">
+                    <div class="badge-pill mb-3">
+                        <i class="bi bi-stars text-warning me-1"></i> Har kuni 10 daqiqa aqlni charxlang!
+                    </div>
+                    <h1 class="hero-title mb-3">
+                        Miyangni sinab ko'r va <span class="text-gradient">chegaralarni</span> kengaytir!
+                    </h1>
+                    <p class="hero-subtitle mb-4">
+                        6 yoshdan 99 yoshgacha bo'lgan barcha uchun maxsus ishlab chiqilgan mantiqiy, matematik, xotira va tezkor fikrlash o'yinlari platformasi.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                        <a href="#age-categories" class="btn btn-primary-gradient btn-lg px-4 py-3 rounded-pill fw-bold shadow-lg click-sound">
+                            <i class="bi bi-play-fill me-1"></i> O'yinni Boshlash
+                        </a>
+                        <button id="heroQuickPlayBtn" class="btn btn-light btn-lg px-4 py-3 rounded-pill fw-bold shadow-sm border click-sound">
+                            <i class="bi bi-shuffle me-1 text-primary"></i> Tasodifiy O'yin
+                        </button>
+                    </div>
+
+                    <!-- Qisqa ko'rsatkichlar -->
+                    <div class="row g-3 mt-4 pt-2">
+                        <div class="col-4">
+                            <div class="mini-stat-box">
+                                <h4 class="fw-black mb-0 text-primary">16+</h4>
+                                <small class="text-muted">Unikal o'yinlar</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="mini-stat-box">
+                                <h4 class="fw-black mb-0 text-success">∞</h4>
+                                <small class="text-muted">Yangi savollar</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="mini-stat-box">
+                                <h4 class="fw-black mb-0 text-warning">4</h4>
+                                <small class="text-muted">Yosh toifasi</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="hero-visual-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-bold">
+                                <i class="bi bi-activity me-1"></i> Jonli Miya Mashqi
+                            </span>
+                            <span class="text-muted fw-bold small">IQ & Mantiq</span>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="feature-tile tile-purple">
+                                    <div class="tile-icon">🎨</div>
+                                    <h6 class="fw-bold mb-1">Xotira va Rang</h6>
+                                    <p class="small mb-0 opacity-75">Vizual eslab qolishni kuchaytiring</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="feature-tile tile-blue">
+                                    <div class="tile-icon">🧮</div>
+                                    <h6 class="fw-bold mb-1">Tez Matematika</h6>
+                                    <p class="small mb-0 opacity-75">Soniyalar ichida hisoblang</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="feature-tile tile-orange">
+                                    <div class="tile-icon">💻</div>
+                                    <h6 class="fw-bold mb-1">Kod va Algoritm</h6>
+                                    <p class="small mb-0 opacity-75">Mantiqiy ketma-ketlikni toping</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="feature-tile tile-emerald">
+                                    <div class="tile-icon">♟️</div>
+                                    <h6 class="fw-bold mb-1">Strategiya</h6>
+                                    <p class="small mb-0 opacity-75">Chuqur tahlil va xulosa</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Yosh toifalari bo'limi -->
+    <section id="age-categories" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-tag">YOSH TOIFANGIZNI TANLANG</span>
+                <h2 class="section-title mt-2">O'zingizga mos darajani kashf eting</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">
+                    Har bir yosh guruhi uchun psixologik va intellektual rivojlanishga moslashtirilgan 4 tadan maxsus mini-o'yin mavjud.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- 1. 6-9 yosh -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="age-card age-kids h-100" data-age="6-9">
+                        <div class="age-badge">6–9 YOSH</div>
+                        <div class="age-emoji">🧸</div>
+                        <h4 class="fw-bold mt-3">Kichik Kashfiyotchilar</h4>
+                        <p class="small opacity-90 mb-4">
+                            Ranglar, geometrik shakllar, quvnoq xotira o'yinlari va ilk mantiqiy topishmoqlar.
+                        </p>
+                        <ul class="list-unstyled small mb-4 text-start">
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Rang va Shakl ovchisi</li>
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Mevali matematika</li>
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Juftini top (Xotira)</li>
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Ortiqchasini top</li>
+                        </ul>
+                        <button class="btn btn-light w-100 rounded-pill fw-bold mt-auto select-age-btn click-sound" data-age="6-9">
+                            O'yinlarni ko'rish <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. 9-14 yosh -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="age-card age-junior h-100" data-age="9-14">
+                        <div class="age-badge">9–14 YOSH</div>
+                        <div class="age-emoji">🚀</div>
+                        <h4 class="fw-bold mt-3">Yosh Mantiqchilar</h4>
+                        <p class="small opacity-90 mb-4">
+                            Matematik jumboqlar, sonlar ketma-ketligi, tezkor reaksiya va strategik fikrlash.
+                        </p>
+                        <ul class="list-unstyled small mb-4 text-start">
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Tezkor Arifmetika</li>
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Raqamlar Zanjiri</li>
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Stroop Rang Sinovi</li>
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Mantiqiy Tarozi</li>
+                        </ul>
+                        <button class="btn btn-light w-100 rounded-pill fw-bold mt-auto select-age-btn click-sound" data-age="9-14">
+                            O'yinlarni ko'rish <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. 14-19 yosh -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="age-card age-teen h-100" data-age="14-19">
+                        <div class="age-badge">14–19 YOSH</div>
+                        <div class="age-emoji">💻</div>
+                        <h4 class="fw-bold mt-3">Kod va Strategiya</h4>
+                        <p class="small opacity-90 mb-4">
+                            Algoritmik fikrlash, ikkilik sanoq sistemasi, murakkab mantiq va diqqatni jamlash.
+                        </p>
+                        <ul class="list-unstyled small mb-4 text-start">
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Kod Mantiqi (If/Else)</li>
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Binary (0 va 1) Shifri</li>
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Tenglamalar Dueli</li>
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Matritsa Xotirasi</li>
+                        </ul>
+                        <button class="btn btn-light w-100 rounded-pill fw-bold mt-auto select-age-btn click-sound" data-age="14-19">
+                            O'yinlarni ko'rish <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. 19+ yosh -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="age-card age-adult h-100" data-age="19+">
+                        <div class="age-badge">19+ YOSH</div>
+                        <div class="age-emoji">👑</div>
+                        <h4 class="fw-bold mt-3">Intellektual Pro</h4>
+                        <p class="small opacity-90 mb-4">
+                            Kattalar uchun chuqur tahliliy masalalar, kriptografiya, deduksiya va maksimal tezlik.
+                        </p>
+                        <ul class="list-unstyled small mb-4 text-start">
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Deduksiya va Sillogizm</li>
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Sezar Shifri (Kripto)</li>
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Foiz va Moliya Mantiqi</li>
+                            <li><i class="bi bi-check-circle-fill me-2"></i>Pro Raqamlar Matritsasi</li>
+                        </ul>
+                        <button class="btn btn-light w-100 rounded-pill fw-bold mt-auto select-age-btn click-sound" data-age="19+">
+                            O'yinlarni ko'rish <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tanlangan yosh toifasidagi o'yinlar ro'yxati -->
+            <div id="gamesCatalogContainer" class="mt-5 pt-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+                    <div>
+                        <h3 class="fw-bold mb-1" id="selectedCategoryTitle">Barcha Mashhur O'yinlar</h3>
+                        <p class="text-muted mb-0 small" id="selectedCategoryDesc">Istalgan o'yinni tanlang va vaqt rejimini sozlab boshlang</p>
+                    </div>
+                    <div class="btn-group filter-pills" role="group">
+                        <button type="button" class="btn btn-outline-primary active filter-btn click-sound" data-filter="all">Barchasi</button>
+                        <button type="button" class="btn btn-outline-primary filter-btn click-sound" data-filter="6-9">6–9</button>
+                        <button type="button" class="btn btn-outline-primary filter-btn click-sound" data-filter="9-14">9–14</button>
+                        <button type="button" class="btn btn-outline-primary filter-btn click-sound" data-filter="14-19">14–19</button>
+                        <button type="button" class="btn btn-outline-primary filter-btn click-sound" data-filter="19+">19+</button>
+                    </div>
+                </div>
+
+                <!-- Dinamik ravishda JS orqali to'ldiriladigan o'yin kartalari -->
+                <div class="row g-4" id="gamesGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kunlik Challenge Bo'limi -->
+    <section id="daily-challenge" class="py-5">
+        <div class="container">
+            <div class="daily-banner p-4 p-md-5 rounded-5 text-white position-relative overflow-hidden shadow-lg">
+                <div class="row align-items-center position-relative z-2 gy-4">
+                    <div class="col-lg-8">
+                        <span class="badge bg-warning text-dark fw-bold px-3 py-2 rounded-pill mb-3">
+                            <i class="bi bi-fire me-1"></i> KUNLIK SUPER CHALLENGE (+2X XP)
+                        </span>
+                        <h2 class="fw-black mb-2">Bugungi "Aql Marafoni"ga tayyormisiz?</h2>
+                        <p class="mb-0 opacity-90">
+                            Barcha yosh toifalaridan saralangan 7 ta aralash super-savol! Har bir savolga 25 soniya beriladi. Rekord o'rnating va qo'shimcha XP yutib oling!
+                        </p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <button id="startDailyChallengeBtn" class="btn btn-warning btn-lg rounded-pill px-4 py-3 fw-bold text-dark shadow click-sound">
+                            <i class="bi bi-lightning-charge-fill me-1"></i> Challengeni Boshlash
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Foydalanuvchi Statistikasi va Reyting Jadvali -->
+    <section id="user-stats" class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Profil va Statistika -->
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 stats-card">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="fw-bold mb-0"><i class="bi bi-person-badge text-primary me-2"></i>Mening Statistikam</h4>
+                            <button id="editNameBtn" class="btn btn-sm btn-light rounded-pill px-3 click-sound">
+                                <i class="bi bi-pencil me-1"></i> Ismni o'zgartirish
+                            </button>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3 mb-4 p-3 bg-light rounded-4">
+                            <div class="profile-big-avatar">🧠</div>
+                            <div class="flex-grow-1">
+                                <h5 class="fw-bold mb-1" id="profileUsername">Aqlli O'yinchi</h5>
+                                <div class="d-flex justify-content-between small fw-bold text-primary mb-1">
+                                    <span id="profileLevelBadge">Level 1 — Boshlovchi</span>
+                                    <span id="profileXpText">0 / 200 XP</span>
+                                </div>
+                                <div class="progress" style="height: 10px; border-radius: 10px;">
+                                    <div id="xpProgressBar" class="progress-bar bg-gradient-primary" role="progressbar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 text-center">
+                            <div class="col-4">
+                                <div class="p-3 rounded-4 bg-primary-subtle">
+                                    <div class="fs-4 fw-black text-primary" id="statHighScore">0</div>
+                                    <div class="small text-muted fw-semibold">Eng yuqori ball</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="p-3 rounded-4 bg-success-subtle">
+                                    <div class="fs-4 fw-black text-success" id="statGamesPlayed">0</div>
+                                    <div class="small text-muted fw-semibold">O'ynalgan o'yinlar</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="p-3 rounded-4 bg-warning-subtle">
+                                    <div class="fs-4 fw-black text-warning-emphasis" id="statTotalCorrect">0</div>
+                                    <div class="small text-muted fw-semibold">To'g'ri javoblar</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reyting Jadvali -->
+                <div class="col-lg-6" id="leaderboard">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="fw-bold mb-0"><i class="bi bi-trophy-fill text-warning me-2"></i>Top Aqllilar Reytingi</h4>
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">Jonli jadval</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>O'yinchi</th>
+                                        <th>Daraja</th>
+                                        <th class="text-end">Umumiy XP</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leaderboardBody">
+                                    <!-- JS orqali dinamik to'ldiriladi -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section py-4 mt-5">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-6 text-center text-md-start">
+                    <span class="fw-bold fs-5">Smart<span class="text-gradient">Zone</span></span>
+                    <p class="text-muted small mb-0 mt-1">Miyani charxlash hech qachon bunchalik qiziqarli bo'lmagan!</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <span class="text-muted small">© 2026 SmartZone Platformasi. Barcha huquqlar himoyalangan.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- O'yin Sozlamalari (Vaqt tanlash) Modali -->
+    <div class="modal fade" id="gameSetupModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header border-0 pb-0">
+                    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2" id="setupAgeBadge">6–9 yosh</span>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <div class="setup-icon mx-auto mb-3" id="setupGameIcon">🧩</div>
+                    <h3 class="fw-bold mb-2" id="setupGameTitle">O'yin nomi</h3>
+                    <p class="text-muted small mb-4" id="setupGameDesc">O'yin tavsifi</p>
+
+                    <div class="bg-light p-3 rounded-4 mb-4">
+                        <label class="fw-bold small text-uppercase text-muted d-block mb-3">
+                            <i class="bi bi-stopwatch me-1"></i> Har bir savol uchun vaqtni tanlang:
+                        </label>
+                        <div class="d-flex justify-content-center gap-2 flex-wrap" id="timeOptionsGroup">
+                            <button type="button" class="btn time-choice-btn click-sound" data-time="20">20 soniya</button>
+                            <button type="button" class="btn time-choice-btn active click-sound" data-time="25">25 soniya</button>
+                            <button type="button" class="btn time-choice-btn click-sound" data-time="30">30 soniya</button>
+                            <button type="button" class="btn time-choice-btn click-sound" data-time="35">35 soniya</button>
+                        </div>
+                    </div>
+
+                    <button id="launchGameBtn" class="btn btn-primary-gradient btn-lg w-100 rounded-pill fw-bold shadow click-sound">
+                        <i class="bi bi-play-circle-fill me-2"></i> Hoziroq Boshlash!
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Asosiy O'yin Arenasi Modali -->
+    <div class="modal fade" id="gamePlayModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+                <!-- O'yin yuqori paneli -->
+                <div class="game-arena-header p-3 px-4 d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="badge bg-white text-dark fw-bold px-3 py-2 rounded-pill shadow-sm" id="arenaProgress">
+                            Savol: 1 / 6
+                        </span>
+                        <span class="badge bg-warning text-dark fw-bold px-3 py-2 rounded-pill shadow-sm" id="arenaCombo">
+                            🔥 Combo: x1
+                        </span>
+                    </div>
+
+                    <!-- Countdown Timer -->
+                    <div class="timer-pill" id="timerPill">
+                        <i class="bi bi-alarm-fill me-1"></i>
+                        <span id="timerDisplay">25</span>s
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="score-pill">
+                            ⭐ <span id="arenaScore">0</span>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-light rounded-circle" id="quitGameBtn" title="O'yindan chiqish">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Timer progress chizig'i -->
+                <div class="progress rounded-0" style="height: 6px;">
+                    <div id="timerProgressBar" class="progress-bar bg-success" role="progressbar" style="width: 100%"></div>
+                </div>
+
+                <!-- O'yin tanasi -->
+                <div class="modal-body p-4 p-md-5" id="gameArenaBody">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-uppercase fw-bold small text-primary" id="arenaGameName">O'yin nomi</span>
+                        <button type="button" class="btn btn-sm btn-outline-warning rounded-pill fw-bold click-sound" id="hintBtn">
+                            <i class="bi bi-lightbulb-fill me-1"></i> Yordam (Hint)
+                        </button>
+                    </div>
+
+                    <!-- Hint qutisi -->
+                    <div id="hintBox" class="alert alert-warning rounded-4 small fw-semibold d-none mb-3">
+                        <i class="bi bi-info-circle-fill me-1"></i> <span id="hintText"></span>
+                    </div>
+
+                    <!-- Savol konteyneri -->
+                    <div id="questionContainer" class="question-enter">
+                        <div id="questionVisual" class="text-center mb-3"></div>
+                        <h3 class="fw-bold text-center mb-4" id="questionText">Savol matni shu yerda chiqadi</h3>
+
+                        <!-- Javob variantlari -->
+                        <div class="row g-3" id="optionsGrid"></div>
+                    </div>
+
+                    <!-- Javob natijasi xabari -->
+                    <div id="feedbackBanner" class="mt-4 text-center fw-bold fs-5 d-none"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- O'yin Yakuni (Natijalar) Modali -->
+    <div class="modal fade" id="gameResultModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg text-center p-4">
+                <div class="modal-body">
+                    <div class="result-trophy mb-3" id="resultEmoji">🏆</div>
+                    <h2 class="fw-black mb-2" id="resultTitle">Ajoyib Natija!</h2>
+                    <p class="text-muted mb-4" id="resultMotivation">Zo'r! Miyangiz bugun juda yaxshi ishladi!</p>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-4">
+                            <div class="p-3 bg-light rounded-4">
+                                <div class="small text-muted">To'plangan ball</div>
+                                <div class="fs-4 fw-black text-primary" id="finalScoreDisplay">0</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-3 bg-light rounded-4">
+                                <div class="small text-muted">To'g'ri javob</div>
+                                <div class="fs-4 fw-black text-success" id="finalCorrectDisplay">0/6</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-3 bg-light rounded-4">
+                                <div class="small text-muted">Olindi XP</div>
+                                <div class="fs-4 fw-black text-warning-emphasis" id="finalXpDisplay">+0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="levelUpAlert" class="alert alert-success rounded-4 fw-bold d-none mb-4">
+                        🎉 TABRIKLAYMIZ! Siz yangi darajaga (Level) ko'tarildingiz!
+                    </div>
+
+                    <div class="d-flex gap-3">
+                        <button type="button" class="btn btn-light btn-lg w-50 rounded-pill fw-bold click-sound" data-bs-dismiss="modal">
+                            Bosh sahifa
+                        </button>
+                        <button type="button" id="playAgainBtn" class="btn btn-primary-gradient btn-lg w-50 rounded-pill fw-bold click-sound">
+                            <i class="bi bi-arrow-repeat me-1"></i> Yana o'ynash
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Canvas Confetti kutubxonasi -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
